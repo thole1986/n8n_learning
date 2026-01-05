@@ -9,6 +9,8 @@ services:
       TZ: ${TZ}
     volumes:
       - postgres_n8n_data:/var/lib/postgresql/data
+    networks:
+      - resources_es-net
 
   n8n:
     image: n8nio/n8n:latest
@@ -43,6 +45,12 @@ services:
       - ./data/n8n:/home/node/.n8n
     depends_on:
       - postgres
+    networks:
+      - resources_es-net
 
 volumes:
   postgres_n8n_data:
+
+networks:
+  resources_es-net:
+    external: true
